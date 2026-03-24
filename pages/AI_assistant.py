@@ -1,8 +1,13 @@
 import streamlit as st
 import requests
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
-URL = "http://127.0.0.1:8000/askai"
+base_url = os.getenv("BASE_URL")
+
+URL = f"{base_url}/askai"
 
 st.set_page_config(page_title="Ask_AI")
 st.title("Ask Movie AI")

@@ -1,7 +1,13 @@
 import streamlit as st
 import requests
+from dotenv import load_dotenv
+import os
 
-URL = "http://127.0.0.1:8000/recommender"
+load_dotenv()
+
+base_url = os.getenv("BASE_URL")
+
+URL = f"{base_url}/recommender"
 
 st.set_page_config(
     page_title="movie recommender",
